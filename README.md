@@ -67,7 +67,8 @@ Optional `POST /codex` JSON fields:
 - `user`: optional caller/user keyword used to group records in the web console;
   defaults to `default` when omitted. Older records without a user are shown as
   `default`.
-- `model`: optional model passed to `codex exec --model`.
+- `model`: optional model passed to `codex exec --model`; see `API_USAGE.md`
+  for model options and selection guidance.
 - `sandbox`: optional, either `read-only` or `workspace-write`; defaults to `read-only`.
 - `cwd`: optional working directory passed to `codex exec --cd`.
 - `timeoutMs`: optional timeout in milliseconds.

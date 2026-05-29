@@ -166,7 +166,8 @@ function renderConversation(conversation) {
     const tokenText = Number(message.tokenCount ?? 0) > 0
       ? ` · ${formatNumber(message.tokenCount)} tokens`
       : "";
-    time.textContent = `${formatTime(message.createdAt)}${tokenText}`;
+    const modelText = message.model ? ` · model: ${message.model}` : "";
+    time.textContent = `${formatTime(message.createdAt)}${tokenText}${modelText}`;
     article.append(label, pre, time);
     els.messages.append(article);
   }

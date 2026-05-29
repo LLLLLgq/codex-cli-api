@@ -51,7 +51,7 @@ test("conversation API sends a prompt and stores the reply", async () => {
     conversationStore: new MemoryConversationStore(),
     codexRunner: async (input) => ({
       stdout: `answer for ${input.prompt}`,
-      stderr: "tokens used\n1,234\n",
+      stderr: "model: gpt-5.5\ntokens used\n1,234\n",
       exitCode: 0,
       timedOut: false,
     }),
@@ -78,10 +78,16 @@ test("conversation API sends a prompt and stores the reply", async () => {
       role: message.role,
       content: message.content,
       tokenCount: message.tokenCount ?? 0,
+      model: message.model ?? "",
     })),
     [
-      { role: "user", content: "hello", tokenCount: 0 },
-      { role: "assistant", content: "answer for hello", tokenCount: 1234 },
+      { role: "user", content: "hello", tokenCount: 0, model: "" },
+      {
+        role: "assistant",
+        content: "answer for hello",
+        tokenCount: 1234,
+        model: "gpt-5.5",
+      },
     ],
   );
   assert.equal(sendResponse.body.conversation.totalTokens, 1234);

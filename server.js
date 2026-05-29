@@ -5,7 +5,7 @@ import express from "express";
 import OpenAI from "openai";
 import { FileConversationStore } from "./conversation-store.js";
 import { runCodexExec } from "./codex-runner.js";
-import { extractTokenCount } from "./token-usage.js";
+import { extractModelName, extractTokenCount } from "./token-usage.js";
 
 const DEFAULT_MODEL = "gpt-5.5";
 const MODULE_DIR = dirname(fileURLToPath(import.meta.url));
@@ -151,6 +151,7 @@ export function createApp(options = {}) {
       content: result.stdout || result.stderr || "",
       source: "api",
       user,
+      model: extractModelName(result) || input.model || "default",
       tokenCount: extractTokenCount(result),
       meta: result,
     });
@@ -240,6 +241,7 @@ export function createApp(options = {}) {
     const conversation = await conversationStore.addMessage(req.params.id, {
       role: "assistant",
       content,
+      model: extractModelName(result) || input.model || "default",
       tokenCount: extractTokenCount(result),
       meta: result,
     });

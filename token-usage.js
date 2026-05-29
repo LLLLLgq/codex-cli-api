@@ -6,3 +6,9 @@ export function extractTokenCount(result) {
   }
   return Number(match[1].replaceAll(",", ""));
 }
+
+export function extractModelName(result) {
+  const text = `${result?.stdout ?? ""}\n${result?.stderr ?? ""}`;
+  const match = text.match(/^model:\s*(.+)$/im);
+  return match?.[1]?.trim() ?? "";
+}

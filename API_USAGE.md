@@ -41,6 +41,30 @@ Request fields:
 - `cwd`: optional. Working directory passed to `codex exec --cd`.
 - `timeoutMs`: optional. Timeout in milliseconds.
 
+If `model` is omitted, the wrapper uses your Codex CLI default. In the current
+local logs this default is `gpt-5.5`.
+
+Common model choices:
+
+| Model | When to use |
+| --- | --- |
+| `gpt-5.5` | Default recommendation for complex coding, long-context review, reasoning, and professional work. |
+| `gpt-5.5-pro` | Highest-effort work when quality matters more than latency/cost, if enabled for your account. |
+| `gpt-5.4` | More affordable coding/professional work when `gpt-5.5` is not necessary. |
+| `gpt-5.4-mini` | Lower latency and lower cost for routine prompts, summaries, and simple automation. |
+| `gpt-5.4-nano` | Cheapest/fastest lightweight calls where depth is not important. |
+| `gpt-5.1` | Older coding/agentic workload option; prefer newer GPT-5.5 unless you need compatibility. |
+| `gpt-5-codex` | Coding-agent optimized model for Codex-like environments; availability depends on the provider/API surface. |
+
+Selection guidance:
+
+- Start with no `model` field, or use `gpt-5.5`, until you have a reason to change.
+- Use smaller variants such as `gpt-5.4-mini` or `gpt-5.4-nano` for high-volume,
+  simple, latency-sensitive calls.
+- Use `gpt-5.5` or `gpt-5.5-pro` for hard debugging, large code review,
+  multi-file reasoning, and tasks where mistakes are expensive.
+- If a model name fails, check that your Codex CLI/provider account supports it.
+
 PowerShell example:
 
 ```powershell
@@ -60,6 +84,7 @@ response = requests.post(
     headers={"Authorization": "Bearer local-dev-token"},
     json={
         "user": "alice",
+        "model": "gpt-5.5",
         "prompt": "Reply with exactly: OK",
         "sandbox": "read-only",
         "timeoutMs": 180000,

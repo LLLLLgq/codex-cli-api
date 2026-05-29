@@ -120,7 +120,7 @@ test("POST /codex records external API calls in the conversation store", async (
     now: () => new Date("2026-05-29T10:05:00+08:00"),
     codexRunner: async (input) => ({
       stdout: `answer for ${input.prompt}`,
-      stderr: "tokens used\n2,468\n",
+      stderr: "model: gpt-5.5\ntokens used\n2,468\n",
       exitCode: 0,
       timedOut: false,
     }),
@@ -141,10 +141,16 @@ test("POST /codex records external API calls in the conversation store", async (
       role: message.role,
       content: message.content,
       tokenCount: message.tokenCount ?? 0,
+      model: message.model ?? "",
     })),
     [
-      { role: "user", content: "external request", tokenCount: 0 },
-      { role: "assistant", content: "answer for external request", tokenCount: 2468 },
+      { role: "user", content: "external request", tokenCount: 0, model: "" },
+      {
+        role: "assistant",
+        content: "answer for external request",
+        tokenCount: 2468,
+        model: "gpt-5.5",
+      },
     ],
   );
   assert.equal(conversation.totalTokens, 2468);
