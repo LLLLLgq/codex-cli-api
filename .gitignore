@@ -1,0 +1,14 @@
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+server.log
+server.err
+
+data/*.json
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex CLI API Demo</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="status-dot"></span>
+          <div>
+            <h1>Codex Console</h1>
+            <p>Local API conversation manager</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>API Token</span>
+          <input id="tokenInput" type="password" placeholder="CODEX_API_TOKEN">
+        </label>
+
+        <button id="newConversation" class="primary-button" type="button">New conversation</button>
+        <div id="conversationList" class="conversation-list"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="toolbar">
+          <div>
+            <p class="eyebrow">POST /codex</p>
+            <h2 id="conversationTitle">Select or create a conversation</h2>
+          </div>
+          <button id="deleteConversation" class="danger-button" type="button" disabled>Delete</button>
+        </header>
+
+        <section id="messages" class="messages">
+          <div class="empty-state">
+            <h3>No conversation selected</h3>
+            <p>Create one on the left, then send a prompt to your local Codex CLI.</p>
+          </div>
+        </section>
+
+        <form id="promptForm" class="composer">
+          <div class="settings-row">
+            <label>
+              Sandbox
+              <select id="sandboxInput">
+                <option value="read-only">read-only</option>
+                <option value="workspace-write">workspace-write</option>
+              </select>
+            </label>
+            <label>
+              Model
+              <input id="modelInput" type="text" placeholder="default">
+            </label>
+            <label>
+              Timeout ms
+              <input id="timeoutInput" type="number" value="180000" min="1000">
+            </label>
+          </div>
+          <div class="prompt-row">
+            <textarea id="promptInput" placeholder="Ask Codex to inspect, explain, or change something..." rows="3"></textarea>
+            <button id="sendPrompt" class="primary-button" type="submit" disabled>Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>

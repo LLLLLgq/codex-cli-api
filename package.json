@@ -1,0 +1,17 @@
+{
+  "name": "codex-cli-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^5.0.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.1"
+  }
+}
